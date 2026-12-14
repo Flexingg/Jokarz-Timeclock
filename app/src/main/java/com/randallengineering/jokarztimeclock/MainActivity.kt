@@ -199,6 +199,7 @@ class MainActivity : ComponentActivity() {
             "clock_out" -> if (viewModel.state.value.isClockedIn) viewModel.toggleClock()
             "toggle" -> viewModel.toggleClock()
             "break" -> viewModel.toggleBreak()
+            "launchers" -> viewModel.openSettingsRequest.value = true
         }
     }
 }
@@ -266,6 +267,15 @@ fun GoogleTimeclockScreen(
     var showAnalyticsDialog by remember { mutableStateOf(false) }
     var showReportDialog by remember { mutableStateOf(false) }
     var showOvertimeDialog by remember { mutableStateOf(false) }
+
+    // A launcher's "allow" link lands on Settings, where its switch is.
+    val openSettingsRequest by viewModel.openSettingsRequest.collectAsState()
+    LaunchedEffect(openSettingsRequest) {
+        if (openSettingsRequest) {
+            showSettingsDialog = true
+            viewModel.openSettingsRequest.value = false
+        }
+    }
 
     val pendingOtCount = remember(state.sessions, state.settings) {
         com.randallengineering.jokarztimeclock.engine.PayrollEngine.getOtSessions(state).count { !it.second.isPutInSystem }

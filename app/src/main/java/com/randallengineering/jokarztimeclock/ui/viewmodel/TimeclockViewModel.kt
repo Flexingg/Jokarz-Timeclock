@@ -113,6 +113,9 @@ class TimeclockViewModel(application: Application) : AndroidViewModel(applicatio
         }
     }
 
+    /** Set by the `jokarz://timeclock?action=launchers` link (a launcher's "allow" link): open Settings. */
+    val openSettingsRequest = MutableStateFlow(false)
+
     fun toggleClock() {
         val s = state.value
         if (s.isClockedIn) {

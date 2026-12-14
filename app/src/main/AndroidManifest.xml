@@ -64,6 +64,30 @@
                 android:resource="@xml/shortcuts" />
         </activity>
 
+        <!-- Launcher widgets (Omalauncher's android.app(...)): jokarz://launcher?action=clock_in|clock_out|toggle|break
+             clocks in or out without opening the app. No UI: it acts and finishes before it is drawn. -->
+        <activity
+            android:name=".launcher.LauncherActionActivity"
+            android:exported="true"
+            android:excludeFromRecents="true"
+            android:noHistory="true"
+            android:taskAffinity=""
+            android:theme="@android:style/Theme.NoDisplay">
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="jokarz" android:host="launcher" />
+            </intent-filter>
+        </activity>
+
+        <!-- Shares the shift with launchers the user allowed in Settings > Launchers (docs/OMALAUNCHER.md).
+             Exported with no permission: it decides per caller in call(), by callingPackage. -->
+        <provider
+            android:name=".launcher.LauncherDataProvider"
+            android:authorities="${applicationId}.omalauncher"
+            android:exported="true" />
+
         <service
             android:name=".engine.LiveShiftService"
             android:foregroundServiceType="specialUse"

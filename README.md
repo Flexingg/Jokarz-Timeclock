@@ -53,6 +53,22 @@ itself.
 
 ---
 
+## 🆕 v2.12.0 — clock in from the Omalauncher home screen
+
+* **Omalauncher widget.** Omalauncher's `examples/jokarz-timeclock.owl` shows the running shift
+  ticking, when the standard shift ends, today's and this week's hours, and buttons to clock in, clock
+  out and take a break, **without opening the app**. Tap it for the details: breaks, banked hours, the
+  pay period and earnings (left out while *Hide money amounts* is on).
+* **You decide who reads it.** Nothing is shared until you allow the launcher in the new
+  Settings ▸ **LAUNCHERS** section; the widget's first tap takes you there. The allow list stays on
+  the phone and is not in backups.
+* **How:** a call-only provider (`launcher/LauncherDataProvider.kt`) answers Omalauncher's
+  `android.app(...)` with a JSON summary, and `jokarz://launcher?action=clock_in|clock_out|toggle|break`
+  links clock in or out through an activity with no UI. Every state change tells the launcher at once.
+  The JSON and setup are in [docs/OMALAUNCHER.md](docs/OMALAUNCHER.md), pinned by `LauncherSnapshotTest`.
+
+---
+
 ## 🆕 v2.9.0 — the owner's Material 3 Expressive design language, with calm motion
 
 This release is the owner's own design brief implemented literally, and it **corrects the previous
@@ -851,6 +867,8 @@ scripts/verify-apk.sh app/build/outputs/apk/release/app-release.apk \
 | Tasker profile XML schema, with the real exports it came from | `docs/TASKER-FORMAT.md` |
 | App → Tasker broadcasts and the opt-in "run task" call | `engine/TaskerBridge.kt` |
 | In-app Tasker dialogs (export profile / setup recipe / Open Tasker) | `engine/TaskerHelper.kt` |
+| Clock in / out / break from outside the app (widget, launcher links) | `engine/ClockActions.kt` |
+| Omalauncher: the shared JSON (pure, unit-tested), provider, allow list, headless action links | `launcher/{LauncherSnapshot,LauncherDataProvider,LauncherAccess,LauncherActionActivity}.kt`, `docs/OMALAUNCHER.md` |
 
 ## ⚠️ Not verified without a device
 

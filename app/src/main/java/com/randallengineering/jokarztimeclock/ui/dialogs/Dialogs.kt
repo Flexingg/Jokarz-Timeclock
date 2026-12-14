@@ -595,6 +595,7 @@ fun SettingsDialog(
     val latCheck = InputValidation.latitude(latText)
     val lngCheck = InputValidation.longitude(lngText)
     // Coordinates only matter (and only block Save) while the geofence is on.
+    val launcherWaitingAtOpen = remember { com.randallengineering.jokarztimeclock.ui.components.launcherWaiting(context) }
     val settingsValid = standardCheck.ok && cliffCheck.ok && (!geofenceEnabled || (latCheck.ok && lngCheck.ok))
 
     ExpressiveAlertDialog(
@@ -607,6 +608,14 @@ fun SettingsDialog(
         },
         text = {
             Column(modifier = Modifier.verticalScroll(rememberScrollState())) {
+                // A launcher's "allow" link opens Settings: put its switch first while one is waiting.
+                if (launcherWaitingAtOpen) {
+                    com.randallengineering.jokarztimeclock.ui.components.LauncherAccessSection(context)
+                    Spacer(modifier = Modifier.height(10.dp))
+                    HorizontalDivider()
+                    Spacer(modifier = Modifier.height(10.dp))
+                }
+
                 // GOOGLE MAPS GEOFENCE SECTION
                 Text("GOOGLE MAPS AUTO-CLOCK GEOFENCE", style = MaterialTheme.typography.labelSmall, fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.primary)
                 Spacer(modifier = Modifier.height(4.dp))
@@ -759,6 +768,13 @@ fun SettingsDialog(
                 Spacer(modifier = Modifier.height(10.dp))
                 HorizontalDivider()
                 Spacer(modifier = Modifier.height(10.dp))
+
+                if (!launcherWaitingAtOpen) {
+                    com.randallengineering.jokarztimeclock.ui.components.LauncherAccessSection(context)
+                    Spacer(modifier = Modifier.height(10.dp))
+                    HorizontalDivider()
+                    Spacer(modifier = Modifier.height(10.dp))
+                }
 
                 // TASKER SECTION
                 Text("TASKER", style = MaterialTheme.typography.labelSmall, fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.primary)
